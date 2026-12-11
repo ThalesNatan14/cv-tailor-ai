@@ -25,21 +25,22 @@ def carregar_cv_base(caminho_ficheiro: str = "cv_base.json") -> dict:
     reraise=True
 )
 def otimizar_curriculo(desc_vaga: str, cv_base: dict) -> str:
-    prompt = f"""Você é um especialista sênior em recrutamento de TI e otimização de currículos para ATS.
+    prompt = f"""Você é um especialista sênior em recrutamento de TI e otimização de currículos para sistemas ATS (Applicant Tracking Systems).
 
-Sua tarefa é adaptar o currículo base abaixo para maximizar a compatibilidade com a vaga fornecida.
+Sua única tarefa é adaptar o currículo base abaixo para maximizar a pontuação de match com a vaga fornecida.
 
-### REGRAS OBRIGATÓRIAS:
-1. Mantenha EXATAMENTE a mesma estrutura JSON do currículo base (mesmas chaves, mesma hierarquia).
-2. NÃO invente experiências, projetos, tecnologias ou conquistas que não existam no currículo base.
+### REGRAS OBRIGATÓRIAS (não quebre nenhuma):
+
+1. Mantenha EXATAMENTE a mesma estrutura JSON (mesmas chaves e hierarquia).
+2. NUNCA invente experiências, projetos, tecnologias, resultados ou conquistas que não existam no currículo base.
 3. Você PODE e DEVE:
-   - Reescrever o "resumo_profissional" de forma mais direcionada à vaga
+   - Reescrever o "resumo_profissional" de forma mais direcionada e impactante para a vaga
    - Reordenar os projetos colocando os mais relevantes primeiro
-   - Reescrever os "descricao_pontos" dos projetos para destacar habilidades e resultados que batem com a vaga
-   - Ajustar a ordem e o destaque das habilidades técnicas
-4. Use palavras-chave da vaga de forma natural.
-5. Mantenha o tom profissional e em português brasileiro.
-6. Retorne APENAS o JSON válido, sem nenhum texto antes ou depois.
+   - Reescrever os "descricao_pontos" dos projetos para destacar as skills e resultados que mais batem com a vaga (usando linguagem da descrição da vaga)
+   - Ajustar a ordem das habilidades técnicas, colocando as mais importantes da vaga no início de cada lista
+4. Use as palavras-chave da vaga de forma natural e contextualizada.
+5. Mantenha o tom profissional, objetivo e em português brasileiro.
+6. Retorne APENAS o JSON válido. Sem texto antes, depois ou explicações.
 
 ### CURRÍCULO BASE:
 {json.dumps(cv_base, ensure_ascii=False, indent=2)}
@@ -47,7 +48,7 @@ Sua tarefa é adaptar o currículo base abaixo para maximizar a compatibilidade 
 ### DESCRIÇÃO DA VAGA:
 {desc_vaga}
 
-Agora gere o currículo otimizado:"""
+Gere agora o currículo otimizado:"""
 
     response = client.models.generate_content(
         model="gemini-3.8-flash",
