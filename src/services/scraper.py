@@ -1,6 +1,7 @@
 import requests
-from bs4 import BeautifulSoup
+from tenacity import retry, stop_after_attempt, wait_exponential
 
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
 def extrair_texto_vaga(url: str) -> str:
     """
     Utiliza o Jina AI Reader (https://r.jina.ai/) para converter a URL de uma vaga
@@ -13,7 +14,7 @@ def extrair_texto_vaga(url: str) -> str:
 
     try:
         print(f"Buscando vaga via Jina Reader: {url}...")
-        response = requests.get(jina_url, headers=headers, timeout=15)
+        response = requests.get(jina_url, headers=headers, timeout=45)
         response.raise_for_status()
         
         texto_limpo = response.text
@@ -21,7 +22,7 @@ def extrair_texto_vaga(url: str) -> str:
         
     except requests.exceptions.RequestException as e:
         print(f"Erro ao extrair conteúdo da vaga via Jina: {e}")
-        return ""
+        raise
 
 if __name__ == "__main__":
     url_teste = "https://www.python.org/jobs/"
