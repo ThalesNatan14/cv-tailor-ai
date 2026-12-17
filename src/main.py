@@ -9,8 +9,6 @@ from pathlib import Path
 def processar_vaga(url: str, nome_arquivo_pdf: str):
     print(f"1. Extraindo texto da vaga: {url}")
     texto_vaga = extrair_texto_vaga(url)
-    print(f"Tamanho: {len(texto_vaga)} caracteres")
-    print(texto_vaga[:800])
 
     if not texto_vaga:
         print("Não foi possível extrair o texto da vaga.")
