@@ -30,7 +30,6 @@ A aplicação extrai a descrição da vaga a partir de uma URL, adapta o curríc
 
 ## 📁 Estrutura do Projeto
 
-```text
 cv-tailor-ai/
 ├── .env.example
 ├── .gitignore
@@ -46,7 +45,7 @@ cv-tailor-ai/
         ├── pdf_service.py    # Geração do PDF
         └── scraper.py        # Extração da descrição da vaga
 
-⚙️ Instalação e Configuração
+Instalação e Configuração
   git clone [https://github.com/ThalesNatan14/cv-tailor-ai.git](https://github.com/ThalesNatan14/cv-tailor-ai.git)
   cd cv-tailor-ai
 
@@ -62,7 +61,7 @@ Configurar as variáveis de ambiente
   cp .env.example .env
   GENAI_API_KEY=sua_chave_aqui
 
-🚀 Como Usar
+Como Usar
   python -m src.main --help
 
 Execução padrão
