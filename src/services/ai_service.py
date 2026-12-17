@@ -5,6 +5,7 @@ from google.genai import types
 from google.genai.errors import ServerError, APIError
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception
 from dotenv import load_dotenv
+from src.schemas import Curriculo
 
 load_dotenv()
 
@@ -64,7 +65,9 @@ Gere agora o currículo otimizado:"""
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
+            response_schema=Curriculo,
             thinking_config=types.ThinkingConfig(thinking_level="low"),)
     )
 
+    Curriculo.model_validate_json(response.text)
     return response.text
