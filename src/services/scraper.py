@@ -8,13 +8,11 @@ def extrair_texto_vaga(url: str) -> str:
     diretamente em texto Markdown limpo e otimizado para a IA.
     """
     jina_url=f"https://r.jina.ai/{url}"
-    headers = {
-        "Users-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.3"
-    }
+    
 
     try:
         print(f"Buscando vaga via Jina Reader: {url}...")
-        response = requests.get(jina_url, headers=headers, timeout=45)
+        response = requests.get(jina_url, timeout=45)
         response.raise_for_status()
         
         texto_limpo = response.text
