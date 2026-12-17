@@ -3,3 +3,8 @@
 __pycache__/
 *.py[cod]
 .vscode/S
+
+# dados pessoais
+cv_base.json
+curriculo_*.json
+*.pdf
