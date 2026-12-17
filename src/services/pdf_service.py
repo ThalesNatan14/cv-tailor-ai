@@ -79,6 +79,7 @@ def gerar_pdf_curriculo(dados_cv: dict, caminho_saida: str = "curriculo_otimizad
     
     contatos = [
         dp.get("localizacao", ""),
+        dp.get("telefone", ""),
         dp.get("email", ""),
         dp.get("linkedin", ""),
         dp.get("github", "")
