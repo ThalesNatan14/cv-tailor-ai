@@ -4,6 +4,7 @@ import argparse
 from src.services.scraper import extrair_texto_vaga
 from src.services.ai_service import otimizar_curriculo, carregar_cv_base
 from src.services.pdf_service import gerar_pdf_curriculo
+from pathlib import Path
 
 def processar_vaga(url: str, nome_arquivo_pdf: str):
     print(f"1. Extraindo texto da vaga: {url}")
@@ -24,7 +25,8 @@ def processar_vaga(url: str, nome_arquivo_pdf: str):
     dados_cv = json.loads(curriculo_otimizado_json)
 
     # Salva também o JSON otimizado (opcional, mas útil)
-    json_path = nome_arquivo_pdf.replace(".pdf", ".json")
+    nome_arquivo_pdf  = str(Path(nome_arquivo_pdf).with_suffix(".pdf"))
+    json_path = str(Path(nome_arquivo_pdf).with_suffix(".json"))
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(dados_cv, f, ensure_ascii=False, indent=2)
     print(f"JSON otimizado salvo em: {json_path}")
