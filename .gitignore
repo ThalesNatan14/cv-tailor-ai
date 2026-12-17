@@ -8,3 +8,6 @@ __pycache__/
 cv_base.json
 curriculo_*.json
 *.pdf
+
+# bancos locais
+*.db
