@@ -11,7 +11,7 @@ load_dotenv()
 api_key = os.getenv("GENAI_API_KEY")
 client = genai.Client(
     api_key=api_key,
-    http_options=types.HttpOptions(timeout=120_000)
+    http_options=types.HttpOptions(timeout=300_000)
 )
 
 def carregar_cv_base(caminho_ficheiro: str = "cv_base.json") -> dict:
@@ -53,7 +53,9 @@ Gere agora o currículo otimizado:"""
     response = client.models.generate_content(
         model="gemini-3.8-flash",
         contents=prompt,
-        config=types.GenerateContentConfig(response_mime_type="application/json")
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            thinking_config=types.ThinkingConfig(thinking_level="low"),)
     )
 
     return response.text
