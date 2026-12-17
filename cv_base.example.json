@@ -1,53 +1,36 @@
 {
   "dados_pessoais": {
-    "nome": "Thales Natan de Oliveira Nascimento",
-    "localizacao": "Campo Mourão, PR",
-    "email": "thalesnascimento@alunos.utfpr.edu.br",
-    "linkedin": "https://linkedin.com/in/thales-natan-6b44222b1",
-    "github": "https://github.com/ThalesNatan14",
-    "telefone": "(opcional)"
+    "nome": "Seu Nome Completo",
+    "localizacao": "Cidade, UF",
+    "email": "seu.email@exemplo.com",
+    "linkedin": "https://linkedin.com/in/seu-perfil",
+    "github": "https://github.com/seu-usuario",
+    "telefone": "(00) 00000-0000"
   },
-  "resumo_profissional": "Estudante de Ciência da Computação (5º período - UTFPR) com forte interesse em desenvolvimento de software e dados. Experiência prática em projetos full-stack com TypeScript, NestJS e React, além de sólida base em algoritmos, estruturas de dados e sistemas de baixo nível com C/C++. Busco oportunidade de estágio para aplicar e expandir conhecimentos técnicos em ambiente real.",
+  "resumo_profissional": "Resumo das suas qualificações e do tipo de vaga que você procura.",
   "formacao": [
     {
-      "instituicao": "Universidade Tecnológica Federal do Paraná (UTFPR)",
-      "curso": "Bacharelado em Ciência da Computação",
-      "status": "Cursando (5º período)",
-      "previsao_formatura": "07/2028"
+      "instituicao": "Nome da Universidade",
+      "curso": "Nome do Curso",
+      "status": "Em andamento",
+      "previsao_formatura": "MM/AAAA"
     }
   ],
   "habilidades": {
-    "linguagens": ["Python", "TypeScript", "Java", "C++", "C", "SQL"],
-    "frontend": ["React", "TSX", "HTML", "CSS"],
-    "backend": ["NestJS", "Node.js"],
-    "banco_de_dados": ["MySQL", "Modelagem Relacional"],
-    "ferramentas": ["Docker", "Git", "GitHub", "Linux"],
+    "linguagens": ["Python", "TypeScript"],
+    "frontend": ["React"],
+    "backend": ["NestJS"],
+    "banco_de_dados": ["PostgreSQL"],
+    "ferramentas": ["Git", "Docker"],
     "idiomas": [
-      {"idioma": "Português", "nivel": "Nativo"},
-      {"idioma": "Inglês", "nivel": "Intermediário"},
-      {"idioma": "Espanhol", "nivel": "Básico"}
+      {"idioma": "Português", "nivel": "Nativo"}
     ]
   },
   "projetos": [
     {
-      "nome": "Sistema de Gerenciamento de Repositórios GitHub",
-      "tecnologias": ["TypeScript", "React (TSX)", "NestJS", "Docker", "Recharts"],
-      "descricao_pontos": [
-        "Desenvolvimento full-stack em equipe de plataforma para gestão de repositórios GitHub",
-        "Responsável principal pelo front-end em React/TSX",
-        "Implementação de dashboard de produtividade com gráficos de Pull Requests e Issues ao longo do tempo usando Recharts",
-        "API desenvolvida em NestJS com ambiente containerizado via Docker"
-      ]
-    },
-    {
-      "nome": "Cliente de Servidor de Requisições em C++",
-      "tecnologias": ["C++", "Sockets TCP", "Multithreading"],
-      "descricao_pontos": [
-        "Desenvolvimento de aplicação cliente com suporte a modo interativo e benchmark de performance",
-        "Implementação de benchmark multi-thread para medição de latência e throughput",
-        "Tratamento robusto de erros com timeouts, controle de fluxo TCP e proteção contra SIGPIPE",
-        "Sincronização thread-safe utilizando mutex e medição precisa de tempo com chrono"
-      ]
+      "nome": "Nome do Projeto",
+      "tecnologias": ["Python"],
+      "descricao_pontos": ["O que o projeto faz e qual foi a sua contribuição."]
     }
   ]
 }
